@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PriceCalculatorTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-05-09T14:45:17.788Z" hostname="Amars-Mac-mini.local" time="0.015">
+  <properties/>
+  <testcase name="applyDiscountRejectsInfiniteValues()" classname="com.example.PriceCalculatorTest" time="0.005"/>
+  <testcase name="applyDiscountRejectsNegativeDiscount()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <testcase name="applyDiscountSupportsFractionalPercentages()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <testcase name="applyDiscountReturnsOriginalPriceWhenDiscountIsZero()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <testcase name="applyDiscountReturnsZeroWhenDiscountIsOneHundredPercent()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <testcase name="applyDiscountRejectsNaNValues()" classname="com.example.PriceCalculatorTest" time="0.001"/>
+  <testcase name="applyDiscountRejectsDiscountsOverOneHundredPercent()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <testcase name="applyDiscountRejectsNegativePrice()" classname="com.example.PriceCalculatorTest" time="0.001"/>
+  <testcase name="applyDiscountAppliesFractionalDiscounts()" classname="com.example.PriceCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
