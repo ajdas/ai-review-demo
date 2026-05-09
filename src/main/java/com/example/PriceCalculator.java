@@ -12,7 +12,7 @@ public class PriceCalculator {
         if (!Double.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
             throw new IllegalArgumentException("discountPercent must be a finite value between 0 and 100");
         }
-
+        System.out.println ("Hello");
         return price - (price * discountPercent / 100);
 
     }
