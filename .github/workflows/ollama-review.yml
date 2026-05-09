@@ -1,0 +1,59 @@
+name: Ollama AI Code Review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ollama-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Ollama
+        uses: ai-action/setup-ollama@v2
+
+      - name: Cache Ollama models
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama
+          key: ${{ runner.os }}-ollama-qwen2.5-coder-1.5b
+
+      - name: Pull model
+        run: ollama pull qwen2.5-coder:1.5b
+
+      - name: Get PR diff
+        run: |
+          git fetch origin main
+          git diff origin/main...HEAD > pr.diff
+
+      - name: Run AI code review
+        run: |
+          ollama run qwen2.5-coder:1.5b "
+          You are a senior Java/Spring Boot code reviewer.
+
+          Review this pull request diff.
+
+          Focus on:
+          - bugs
+          - missing tests
+          - edge cases
+          - security issues
+          - maintainability
+          - performance concerns
+
+          Give concise, actionable feedback.
+
+          Diff:
+          $(cat pr.diff)
+          " > review.md
+
+      - name: Show review in workflow log
+        run: cat review.md
